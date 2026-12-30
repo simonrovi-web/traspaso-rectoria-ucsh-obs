@@ -2,17 +2,18 @@
 
 Gráficos en vivo para OBS de la **Ceremonia de Traspaso de Mando de Rectoría (Período 2027–2030)** de la Universidad Católica Silva Henríquez. Miércoles 6 de enero de 2027, Sede Central UCSH, Santiago.
 
-Identidad institucional, sobria y académica: azul institucional `#005596` (Pantone 2187 C) de base, dorado `#F5A623` (Pantone 7408 C) en detalles y acentos, texto en blanco puro. Títulos en Cormorant Garamond y textos en Ubuntu.
+Identidad institucional, sobria y académica: azul institucional `#005596` (Pantone 2187 C) de base, dorado `#F5A623` (Pantone 7408 C) en detalles y acentos, texto en blanco puro. Títulos en Cormorant Garamond y textos en Ubuntu. El logo se usa siempre con sus colores originales: sobre los fondos azules va en una placa blanca.
 
 ## Contenido
 
 | Archivo / carpeta | Para qué sirve |
 |---|---|
+| `MATERIAL_RECTORIA.html` | Panel de muestra de todo el material: identidad, pantallas, gráficos en vivo, PiP, transiciones y control. |
 | `CONTROL_EN_VIVO.html` | Página de control. Se conecta a OBS y maneja el programa de la ceremonia, el traspaso, lower thirds, momento en pantalla, mensajes, mosca, PiP, pantallas, repeticiones y transiciones. |
 | `PANEL_MIDI.html` | Controlar todo desde un controlador MIDI. Ábrelo en el mismo Chrome que el control. |
 | `Paneles/` | Gráficos para OBS (prefijo `RECT_`): Inicio, Momento, Programa, Traspaso, Pausa, Final, overlays (lower third, momento en pantalla, mensaje, mosca, repetición), los 5 marcos PiP y los stingers HTML. |
 | `Transiciones/` | Telón, Destello, Franjas y Marco en video con transparencia y sonido para la transición Stinger de OBS: 4 s (corte 2000 ms) y **Corta** de 2 s (corte 1000 ms), en 1080p y `720p/`. |
-| `Logos/` | Logo UCSH original, versión blanco y dorado para fondos azules y versión a color con los tonos del evento. |
+| `Logos/` | Logo UCSH original, sin cambios, y el mismo logo sobre una placa blanca (la que se usa sobre los fondos azules). |
 | `fuente/` | Scripts con que se generó el kit. |
 
 ## Escenas

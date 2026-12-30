@@ -17,7 +17,7 @@ def logo_swap(s, w):
     imgs = re.findall(r'data:image/png;base64,[A-Za-z0-9+/=]{5000,}', s)
     assert len(set(imgs)) <= 1, len(set(imgs))
     if not imgs: return s
-    return s.replace(imgs[0], png('logo_blanco_dorado.png', w))
+    return s.replace(imgs[0], png('logo_placa.png', w))
 
 COL = [('rgba(240,184,8', 'rgba(245,166,35'), ('rgba(1,28,51', 'rgba(0,38,74'), ('rgba(0,69,119', 'rgba(0,85,150'), ('rgba(1,42,74', 'rgba(0,59,111'),
        ('rgba(1,20,38', 'rgba(0,24,48'), ('rgba(20,162,241', 'rgba(63,169,245'), ('#0A5A92', '#1170B8'), ('#004577', '#005596'), ('#012A4A', '#003B6F'),

@@ -8,7 +8,7 @@ FONTS = '/tmp/rect_backup_src/src/node_modules/@fontsource/'
 P = {
  'rectoria': dict(repo='/home/claude/traspaso-rectoria-ucsh-obs', kit='/tmp/rect_kit', zipname='Traspaso_Rectoria_UCSH_Kit.zip', zipdir='Traspaso_Rectoria_UCSH',
    pre='RECT', name='Traspaso de Mando · Rectoría UCSH', title='Kit OBS · Traspaso de Mando UCSH', lead='Gráficos en vivo, transiciones y control para la Ceremonia de Traspaso de Mando de Rectoría 2027–2030 de la Universidad Católica Silva Henríquez. Miércoles 6 de enero de 2027, Sede Central UCSH.',
-   material='', assets='/tmp/rect_assets', logo='/tmp/rect_assets/logo.png',
+   material='MATERIAL_RECTORIA.html', assets='/tmp/rect_assets', logo='/tmp/rect_assets/logo.png',
    fonts=[('Ubuntu', 'ubuntu/files/ubuntu-latin-400-normal.woff2', 400), ('Ubuntu', 'ubuntu/files/ubuntu-latin-500-normal.woff2', 500), ('Cormorant Garamond', 'cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2', 700)],
    disp='"Cormorant Garamond"', body='"Ubuntu"', dw=700, tr='0',
    c=dict(bg='#00264A', bg2='#003B6F', card='#004680', line='rgba(245,166,35,.24)', ink='#FFFFFF', mute='#BFD3E8', acc='#F5A623', accink='#00264A', acc2='#FFC35C', hero='radial-gradient(1200px 600px at 60% -10%,rgba(63,169,245,.28),transparent 64%),linear-gradient(180deg,#1170B8,#005596 40%,#003B6F)', heroink='#FFFFFF', herobtn='#00264A'),
@@ -82,7 +82,7 @@ def build(key):
                 '<div class="meta"><h3>%s</h3><p>Video con transparencia y sonido, y versión HTML.</p><div class="acts"><a class="b b--acc" href="%s" download>Descargar 4 s</a><a class="b" href="%s" download>2 s</a><button type="button" class="b" data-copy="%s">URL HTML</button></div></div></li>') % (
             v, esc(STN.get(s, s)), esc(STN.get(s, s)), v, vc, h)
     page = TEMPLATE
-    rep = {'__FF__': ff, '__TITLE__': esc(C['title']), '__NAME__': esc(C['name']), '__LEAD__': esc(C['lead']), '__ZIP__': 'descargas/' + C['zipname'], '__MB__': '%.0f MB' % mb,
+    rep = {'__FF__': ff, '__TITLE__': esc(C['title']), '__NAME__': esc(C['name']), '__LEAD__': esc(C['lead']), '__ZIP__': 'descargas/' + C['zipname'], '__MAT__': C['material'], '__MB__': '%.0f MB' % mb,
            '__SCREENS__': screens, '__OVERLAYS__': overlays, '__PIPS__': pips, '__STG__': stg, '__PRE__': pre, '__SCENES__': C['scenes'], '__LIST__': esc(C['listword']),
            '__DISP__': C['disp'], '__BODY__': C['body'], '__DW__': str(C['dw']), '__TR__': C['tr'], '__ESTUDIO__': 'sitio/img/estudio.jpg'}
     for k, v in c.items(): rep['__C_' + k.upper() + '__'] = v
@@ -166,7 +166,7 @@ footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}footer img{
  <div class="hero">
   <div><h1>__TITLE__</h1><p>__LEAD__ Fuentes de navegador de 1920×1080.</p>
    <div class="acts"><a class="b b--acc b--big" href="__ZIP__" download>Descargar el kit (__MB__)</a><a class="b b--big" href="CONTROL_EN_VIVO.html" target="_blank" rel="noopener">Abrir el control</a></div>
-   <div class="acts"><a class="b" href="PANEL_MIDI.html" target="_blank" rel="noopener">Panel MIDI</a></div></div>
+   <div class="acts"><a class="b" href="__MAT__" target="_blank" rel="noopener">Panel de muestra</a><a class="b" href="PANEL_MIDI.html" target="_blank" rel="noopener">Panel MIDI</a></div></div>
   <figure><img src="__ESTUDIO__" alt="Escena ESTUDIO con todos los gráficos en vivo" width="1600" height="900"></figure>
  </div>
 </div></div>

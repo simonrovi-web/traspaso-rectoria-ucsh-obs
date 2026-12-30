@@ -21,7 +21,7 @@ def png(path, w):
     im = Image.open(path); im.thumbnail((w, w * 3), Image.LANCZOS); b = io.BytesIO(); im.save(b, 'PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 # Logo de ucsh.cl (1861×945, azul y oro) pasado a blanco y oro para los fondos azules.
-LOGO = png('logo_blanco_dorado.png', 520)
+LOGO = png('logo_placa.png', 520)
 
 BASE = r'''
 :root{--nv:#005596;--nv2:#1170B8;--dk:#003B6F;--dk2:#00264A;--au:#F5A623;--au2:#FFC35C;--au3:#D98A0B;--cel:#3FA9F5;

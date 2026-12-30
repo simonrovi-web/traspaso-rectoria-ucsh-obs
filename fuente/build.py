@@ -66,7 +66,7 @@ P['RECT_Programa'] = page('Traspaso de Mando UCSH · Programa', r'''
 .logo{left:auto;right:96px;top:84px;width:190px;transform:none}
 .hd{position:absolute;left:110px;top:92px;right:360px}
 .hd .kick{margin-right:0}
-.hd b{display:block;font-family:"Cormorant Garamond";font-weight:700;font-size:80px;line-height:1.02;margin-top:8px}
+.hd b{display:block;font-family:"Cormorant Garamond";font-weight:700;font-size:62px;line-height:1.05;margin-top:10px;white-space:nowrap;overflow:hidden}
 .gr{position:absolute;left:110px;right:110px;top:292px;height:620px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,10),minmax(0,1fr));grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));column-gap:56px}
 .it{display:flex;align-items:center;gap:22px;font-size:var(--fs,32px);border-bottom:1px solid rgba(255,255,255,.12);white-space:nowrap;overflow:hidden;animation:up .5s ease both;padding:0 18px;border-radius:4px}
 .it i{flex:none;font-style:normal;font-weight:700;color:var(--au);width:1.7em;font-variant-numeric:tabular-nums}
@@ -76,7 +76,7 @@ P['RECT_Programa'] = page('Traspaso de Mando UCSH · Programa', r'''
 .it.cur{background:var(--au);color:var(--dk2);font-weight:700;border-bottom-color:transparent}
 .it.cur i,.it.cur small{color:var(--dk2)}
 ''', '<div class="stage">' + BG + LG
- + '<div class="hd"><div class="kick">Programa</div><b data-ev="nombre_corto">Traspaso de Mando · Rectoría 2027–2030</b></div><div class="gr" id="gr"></div>' + BAR + '</div>', LIVE_EXTRA + r'''
+ + '<div class="hd"><div class="kick">Programa</div><b data-ev="nombre_corto" data-fit="w" data-max="62" data-min="40">Traspaso de Mando · Rectoría 2027–2030</b></div><div class="gr" id="gr"></div>' + BAR + '</div>', LIVE_EXTRA + r'''
 window.onLive=function(d){var r=rowsOf(d),L=r.L,c=r.c,n=L.length;
  var cols=n<=12?1:2,rows=Math.max(8,Math.ceil(n/cols)),fs=Math.max(20,Math.min(36,Math.floor(620/rows*.52)));
  var gr=document.getElementById('gr');gr.style.setProperty('--cols',cols);gr.style.setProperty('--rows',rows);gr.style.setProperty('--fs',fs+'px');

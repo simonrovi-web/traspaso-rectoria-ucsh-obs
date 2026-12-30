@@ -3,6 +3,7 @@
 Ceremonia de Traspaso de Mando de Rectoría 2027–2030: paleta #005596 / #F5A623, canal propio 'rectoria',
 fuentes 'RECT …', escenas MOMENTO / PROGRAMA / TRASPASO y la lista del programa de la ceremonia."""
 import os, re, base64, io
+import fuente_kit
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H)
 def rd(p): return open(os.path.join(H, 'base', p)).read()
@@ -53,7 +54,7 @@ for f in sorted(os.listdir(os.path.join(H, 'base'))):
     s = prefix(s)
     left = re.findall(r'.{20}(?:Titulaci|titulad|[Cc]arrera|ucsh\b).{20}', re.sub(r'base64,[A-Za-z0-9+/=]+', '', s))
     assert not left, (f, left[:3])
-    open(os.path.join(ROOT, 'Paneles', f.replace('UCSH_', 'RECT_')), 'w').write(s)
+    open(os.path.join(ROOT, 'Paneles', f.replace('UCSH_', 'RECT_')), 'w').write(fuente_kit.aplicar(s))
 
 # ------------------------------------------------------------------ CONTROL EN VIVO
 s = rd('CONTROL_EN_VIVO.html')
@@ -156,7 +157,7 @@ s = prefix(s)
 s = s.replace('RECT_', 'RECT_')
 left = re.findall(r'.{30}(?:Titulaci|titulad|[Cc]arrera|NOMINA|Nomina|UCSH(?! ·| Stinger HTML\b)).{30}', re.sub(r'base64,[A-Za-z0-9+/=]+', '', s))
 print('control, restos:', len(left)); [print('   ', x) for x in left]
-open(os.path.join(ROOT, 'CONTROL_EN_VIVO.html'), 'w').write(s)
+open(os.path.join(ROOT, 'CONTROL_EN_VIVO.html'), 'w').write(fuente_kit.aplicar(s))
 
 # ------------------------------------------------------------------ PANEL MIDI
 m = rd('PANEL_MIDI.html')
@@ -170,4 +171,4 @@ m = m.replace("Titulado anterior'", "Momento anterior'").replace("'Titulado sigu
 m = m.replace("tgl_tema:'CARRERA'", "tgl_tema:'MOMENTO'")
 left = re.findall(r'.{40}(?:Titulaci|titulad|[Cc]arrera|NOMINA|ucsh).{40}', re.sub(r'base64,[A-Za-z0-9+/=]+', '', m))
 print('midi, restos:', len(left)); [print('   ', x) for x in left]
-open(os.path.join(ROOT, 'PANEL_MIDI.html'), 'w').write(m)
+open(os.path.join(ROOT, 'PANEL_MIDI.html'), 'w').write(fuente_kit.aplicar(m))

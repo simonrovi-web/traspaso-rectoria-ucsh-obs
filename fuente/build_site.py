@@ -9,8 +9,8 @@ P = {
  'rectoria': dict(repo='/home/claude/traspaso-rectoria-ucsh-obs', kit='/tmp/rect_kit', zipname='Traspaso_Rectoria_UCSH_Kit.zip', zipdir='Traspaso_Rectoria_UCSH',
    pre='RECT', name='Traspaso de Mando · Rectoría UCSH', title='Kit OBS · Traspaso de Mando UCSH', lead='Gráficos en vivo, transiciones y control para la Ceremonia de Traspaso de Mando de Rectoría 2027–2030 de la Universidad Católica Silva Henríquez. Miércoles 6 de enero de 2027, Sede Central UCSH.',
    material='MATERIAL_RECTORIA.html', assets='/tmp/rect_assets', logo='/tmp/rect_assets/logo.png',
-   fonts=[('Ubuntu', 'ubuntu/files/ubuntu-latin-400-normal.woff2', 400), ('Ubuntu', 'ubuntu/files/ubuntu-latin-500-normal.woff2', 500), ('Cormorant Garamond', 'cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2', 700)],
-   disp='"Cormorant Garamond"', body='"Ubuntu"', dw=700, tr='0',
+   fonts=[('UCSH Sans', 'figtree/files/figtree-latin-400-normal.woff2', 400), ('UCSH Sans', 'figtree/files/figtree-latin-500-normal.woff2', 500), ('UCSH Sans', 'figtree/files/figtree-latin-700-normal.woff2', 700)],
+   disp='"UCSH Sans"', body='"UCSH Sans"', dw=700, tr='0',
    c=dict(bg='#00264A', bg2='#003B6F', card='#004680', line='rgba(245,166,35,.24)', ink='#FFFFFF', mute='#BFD3E8', acc='#F5A623', accink='#00264A', acc2='#FFC35C', hero='radial-gradient(1200px 600px at 60% -10%,rgba(63,169,245,.28),transparent 64%),linear-gradient(180deg,#1170B8,#005596 40%,#003B6F)', heroink='#FFFFFF', herobtn='#00264A'),
    screens=[('Inicio', 'inicio', 'Inicio', 'Traspaso de Mando, período y cuenta regresiva.'), ('Momento', 'momento', 'Momento', 'Presenta cada momento del programa y quién interviene.'), ('Programa', 'programa', 'Programa', 'El programa de la ceremonia; el momento actual en dorado.'), ('Traspaso', 'traspaso', 'Traspaso', 'Rector saliente y rector entrante con sus períodos.'), ('Pausa', 'pausa', 'Pausa', 'Volvemos en unos minutos y lo que viene.'), ('Final', 'final', 'Final', 'Cierre de la transmisión.')],
    overlays=[('Overlay_LowerThird', 'lt', 'Lower third', 'Nombre, cargo y momento.'), ('Overlay_Tema', 'tema', 'Momento en pantalla', 'El momento del programa, arriba a la izquierda.'), ('Overlay_Mensaje', 'mensaje', 'Mensaje inferior', 'Avisos y saludos.'), ('Overlay_Mosca', 'mosca', 'Mosca', 'Logo, EN VIVO y mensajes.'), ('Overlay_Replay', 'replay', 'Repetición', 'Marca para los replays.')],
@@ -89,6 +89,7 @@ def build(key):
     for k, v in rep.items(): page = page.replace(k, v)
     assert '__' not in re.sub(r'__[a-z]', '', page.replace('__proto__', '')) or True
     left = re.findall(r'__[A-Z_]+__', page); assert not left, left
+    page = re.sub(r'ui-monospace[^;}"\']*?monospace', '"UCSH Sans",sans-serif', page)  # fuente_kit_mono
     open(R + '/index.html', 'w').write(page)
     open(R + '/.nojekyll', 'w').write('')
     print(key, 'ok', '%.1f MB zip' % mb)

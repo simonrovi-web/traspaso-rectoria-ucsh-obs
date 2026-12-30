@@ -2,6 +2,7 @@
 """Panel de muestra (MATERIAL_RECTORIA.html): parte del panel de la Titulación UCSH (base/MATERIAL_UCSH.html),
 con las imágenes, textos, colores y logo del Traspaso de Mando de Rectoría 2027–2030."""
 import re, base64, io, os
+import fuente_kit
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); IMG = '/tmp/rect_assets/'
 s = open(os.path.join(H, 'base', 'MATERIAL_UCSH.html')).read()
@@ -108,4 +109,9 @@ for a, b in [('#004577', '#005596'), ('#012A4A', '#003B6F'), ('#011C33', '#00264
     s = s.replace(a, b)
 left = re.findall(r'.{30}(?:[Tt]itulad|Titulaci|[Cc]arrera|[Nn]ómina|NOMINA|UCSH_|[Dd]istinci|familias).{30}', re.sub(r'base64,[A-Za-z0-9+/=]+', '', s))
 print('restos:', left)
+R('<div class="spec"><small>Nombres y títulos</small><span class="face">Cormorant Garamond</span><p>Nombres, momentos del programa y títulos de pantalla.</p></div>',
+  '<div class="spec"><small>Tipografía de marca</small><span class="face">Frequenz</span><p>Todo el texto del kit va en una sola familia: Frequenz, la tipografía de la UCSH.</p></div>')
+R('<div class="spec"><small>Texto</small><span class="face face--alt">Ubuntu</span><p class="alt">La letra de ucsh.cl: etiquetas, fechas y datos.</p></div>',
+  '<div class="spec"><small>En esta versión</small><span class="face face--alt">Figtree</span><p class="alt">Provisoria y parecida a Frequenz, hasta recibir sus archivos.</p></div>' if fuente_kit.ORIGEN != 'Frequenz' else '')
+s = fuente_kit.aplicar(s)
 out = os.path.join(os.path.dirname(H), 'MATERIAL_RECTORIA.html'); open(out, 'w').write(s); print(out, round(len(s) / 1e6, 1), 'MB')

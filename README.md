@@ -2,7 +2,7 @@
 
 Gráficos en vivo para OBS de la **Ceremonia de Traspaso de Mando de Rectoría (Período 2027–2030)** de la Universidad Católica Silva Henríquez. Miércoles 6 de enero de 2027, Sede Central UCSH, Santiago.
 
-Identidad institucional, sobria y académica: azul institucional `#005596` (Pantone 2187 C) de base, dorado `#F5A623` (Pantone 7408 C) en detalles y acentos, texto en blanco puro. Títulos en Cormorant Garamond y textos en Ubuntu. El logo se usa siempre con sus colores originales: sobre los fondos azules va en una placa blanca.
+Identidad institucional, sobria y académica: azul institucional `#005596` (Pantone 2187 C) de base, dorado `#F5A623` (Pantone 7408 C) en detalles y acentos, texto en blanco puro. Todo el texto va en una sola tipografía: Frequenz, la fuente de marca de la UCSH. Mientras llegan sus archivos se usa **Figtree** (Google Fonts, licencia OFL), parecida. El logo se usa siempre con sus colores originales: sobre los fondos azules va en una placa blanca.
 
 ## Contenido
 
@@ -74,8 +74,13 @@ Este kit guarda sus datos aparte del kit de Titulación UCSH, así que ambos pue
 
 Cuatro diseños: **Telón**, **Destello**, **Franjas** y **Marco**, con el sello "Ceremonia de Traspaso de Mando" y el logo. Para usar los videos crea en OBS transiciones Stinger llamadas **RECT Telon**, **RECT Destello**, **RECT Franjas** o **RECT Marco** (o su versión **Corta**) y pulsa **🎬 Ajustar transiciones** en el control. La versión HTML se elige en la tarjeta **Transiciones HTML**.
 
+## Cambiar a Frequenz
+
+Copia los archivos de Frequenz (.woff2, .otf o .ttf; Regular, Medium, SemiBold y Bold) en `fuente/frequenz/` y vuelve a generar el kit (`build.py`, `rectoria_rebrand.py`, `build_material.py` y las transiciones). `fuente/fuente_kit.py` los toma solos; todo el texto usa la familia `UCSH Sans`.
+
 ## Por confirmar antes del evento
 
+- Archivos de la tipografía Frequenz.
 - Hora de inicio de la ceremonia.
 - Programa oficial y nombres (el programa de ejemplo usa "Nombre Apellido").
 - Nombres y períodos del rector saliente y entrante.

@@ -3,12 +3,12 @@
 <title>Kit OBS · Traspaso de Mando UCSH</title><meta name="description" content="Gráficos en vivo, transiciones y control para la Ceremonia de Traspaso de Mando de Rectoría 2027–2030 de la Universidad Católica Silva Henríquez. Miércoles 6 de enero de 2027, Sede Central UCSH.">
 <link rel="icon" href="sitio/img/logo.png">
 <style>
-@font-face{font-family:"Ubuntu";font-weight:400;font-display:swap;src:url(sitio/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Ubuntu";font-weight:500;font-display:swap;src:url(sitio/fonts/ubuntu-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(sitio/fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"UCSH Sans";font-weight:400;font-display:swap;src:url(sitio/fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"UCSH Sans";font-weight:500;font-display:swap;src:url(sitio/fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"UCSH Sans";font-weight:700;font-display:swap;src:url(sitio/fonts/figtree-latin-700-normal.woff2) format("woff2")}
 
 :root{--bg:#00264A;--bg2:#003B6F;--card:#004680;--line:rgba(245,166,35,.24);--ink:#FFFFFF;--mute:#BFD3E8;--acc:#F5A623;--accink:#00264A;--acc2:#FFC35C;--hero:radial-gradient(1200px 600px at 60% -10%,rgba(63,169,245,.28),transparent 64%),linear-gradient(180deg,#1170B8,#005596 40%,#003B6F);--heroink:#FFFFFF;--herobtn:#00264A;
- --disp:"Cormorant Garamond",system-ui,sans-serif;--body:"Ubuntu",system-ui,sans-serif;--r:10px;--g:clamp(16px,4vw,48px)}
+ --disp:"UCSH Sans",system-ui,sans-serif;--body:"UCSH Sans",system-ui,sans-serif;--r:10px;--g:clamp(16px,4vw,48px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -46,7 +46,7 @@ a.shot:hover img{transform:scale(1.03)}
 .meta{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .meta h3{font:600 1.1rem/1.25 var(--body)}
 .meta p{color:var(--mute);font-size:.95rem;margin-top:4px}
-.meta code{display:block;margin-top:8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);opacity:.85;word-break:break-all}
+.meta code{display:block;margin-top:8px;font:12px/1.4 "UCSH Sans",sans-serif;color:var(--mute);opacity:.85;word-break:break-all}
 .meta .acts{margin-top:auto;padding-top:14px}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .tool img{display:block;width:100%;height:auto;aspect-ratio:auto}
@@ -60,7 +60,7 @@ a.shot:hover img{transform:scale(1.03)}
 .steps b{color:var(--ink)}
 .steps li{color:var(--mute)}
 .note{margin-top:22px;color:var(--mute);font-size:.95rem;max-width:80ch}
-kbd,.k{font:13px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+kbd,.k{font:13px "UCSH Sans",sans-serif;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
 footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}footer img{height:34px;width:auto;opacity:.9}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--acc);color:var(--accink);padding:12px 20px;border-radius:999px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.16,1,.3,1),visibility .35s;max-width:calc(100% - 32px);text-align:center;word-break:break-all}
@@ -73,7 +73,7 @@ footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}footer img{
  <header class="nav"><img src="sitio/img/logo.png" alt="Traspaso de Mando · Rectoría UCSH"><ul><li><a href="#pantallas">Pantallas</a></li><li><a href="#vivo">Gráficos en vivo</a></li><li><a href="#pip">PiP</a></li><li><a href="#transiciones">Transiciones</a></li><li><a href="#control">Control</a></li><li><a href="#obs">Cómo montarlo</a></li></ul></header>
  <div class="hero">
   <div><h1>Kit OBS · Traspaso de Mando UCSH</h1><p>Gráficos en vivo, transiciones y control para la Ceremonia de Traspaso de Mando de Rectoría 2027–2030 de la Universidad Católica Silva Henríquez. Miércoles 6 de enero de 2027, Sede Central UCSH. Fuentes de navegador de 1920×1080.</p>
-   <div class="acts"><a class="b b--acc b--big" href="descargas/Traspaso_Rectoria_UCSH_Kit.zip" download>Descargar el kit (14 MB)</a><a class="b b--big" href="CONTROL_EN_VIVO.html" target="_blank" rel="noopener">Abrir el control</a></div>
+   <div class="acts"><a class="b b--acc b--big" href="descargas/Traspaso_Rectoria_UCSH_Kit.zip" download>Descargar el kit (12 MB)</a><a class="b b--big" href="CONTROL_EN_VIVO.html" target="_blank" rel="noopener">Abrir el control</a></div>
    <div class="acts"><a class="b" href="MATERIAL_RECTORIA.html" target="_blank" rel="noopener">Panel de muestra</a><a class="b" href="PANEL_MIDI.html" target="_blank" rel="noopener">Panel MIDI</a></div></div>
   <figure><img src="sitio/img/estudio.jpg" alt="Escena ESTUDIO con todos los gráficos en vivo" width="1600" height="900"></figure>
  </div>
